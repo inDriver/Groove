@@ -1,0 +1,114 @@
+# Basic Animations
+
+@Tutorial(time: 15) {
+    @Intro(title: "Create your first Groove animation") {
+        Learn to create basic animations with Groove in just a few minutes.
+        You'll set up a project, add the framework, and create scale, rotation, and movement animations.
+    }
+    
+    @Section(title: "Set up the project") {
+        @ContentAndMedia {
+            Create a new iOS project and add Groove through Swift Package Manager.
+            
+            @Image(source: project-setup.png, alt: "Xcode project navigator showing Groove framework")
+        }
+        
+        @Steps {
+            @Step {
+                Create a new iOS project in Xcode.
+                Choose **iOS → App** and name it `GrooveDemo`.
+                
+                @Code(name: "ContentView.swift", file: 01-setup-01-01.swift)
+            }
+            
+            @Step {
+                Add Groove through Swift Package Manager.
+                Go to **File → Add Package Dependencies** and add your repository URL.
+                
+                @Code(name: "ContentView.swift", file: 01-setup-01-02.swift)
+            }
+            
+            @Step {
+                Import Groove in your ViewController and create a colored square for animation.
+                
+                @Code(name: "ViewController.swift", file: 01-setup-01-03.swift)
+            }
+        }
+    }
+    
+    @Section(title: "Create basic animations") {
+        @ContentAndMedia {
+            Add scale, rotation, and movement animations to bring your square to life.
+        }
+        
+        @Steps {
+            @Step {
+                Add your first scale animation.
+                The `scale(to:duration:)` method smoothly changes the layer size.
+                
+                @Code(name: "ViewController.swift", file: 01-basic-02-01.swift) {
+                    @Image(source: 01-basic-02-01.gif, alt: "scale")
+                }
+            }
+            
+            @Step {
+                Add rotation to the animation.
+                Both animations will run in parallel since they're in the same block.
+                
+                @Code(name: "ViewController.swift", file: 01-basic-02-02.swift) {
+                    @Image(source: 01-basic-02-02.gif, alt: "scale+rotate")
+                }
+            }
+            
+            @Step {
+                Add vertical movement with `moveY(by:duration:)`.
+                Negative values move the layer upward.
+                
+                @Code(name: "ViewController.swift", file: 01-basic-02-03.swift) {
+                    @Image(source: 01-basic-02-03.gif, alt: "scale+rotate+moveY")
+                }
+            }
+            
+            @Step {
+                Add a button to trigger the animation and handle completion.
+                
+                @Code(name: "ViewController.swift", file: 01-basic-02-04.swift) {
+                    @Image(source: 01-basic-02-04.gif, alt: "scale+rotate+moveY with then()")
+                }
+            }
+        }
+    }
+    
+    @Section(title: "Add more effects") {
+        @ContentAndMedia {
+            Enhance your animation with color changes and corner radius effects.
+        }
+        
+        @Steps {
+            @Step {
+                Add a color change animation.
+                The square will change from red to blue during the animation.
+                
+                @Code(name: "ViewController.swift", file: 01-effects-03-01.swift) {
+                    @Image(source: 01-effects-03-01.gif, alt: "color")
+                }
+            }
+            
+            @Step {
+                Add corner radius animation to make the square more rounded.
+                
+                @Code(name: "ViewController.swift", file: 01-effects-03-02.swift) {
+                    @Image(source: 01-effects-03-02.gif, alt: "corner")
+                }
+            }
+            
+            @Step {
+                Create the complete animation with all effects combined.
+                
+                @Code(name: "ViewController.swift", file: 01-effects-03-03.swift) {
+                    @Image(source: 01-effects-03-03.gif, alt: "color+corner")
+                }
+            }
+        }
+    }
+}

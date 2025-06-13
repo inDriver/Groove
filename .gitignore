@@ -1,0 +1,25 @@
+# macOS
+**/.DS_Store
+
+# Swift Package Manager
+.build/
+.swiftpm/xcode/
+.artifacts/
+
+# Xcode derived data
+DerivedData/
+
+# User-specific Xcode data
+xcuserdata/
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+# Binary artefacts
+*.dSYM
+*.dSYM.zip
+
+# Archives / IPAs
+*.ipa
+

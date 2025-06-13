@@ -1,0 +1,35 @@
+# Groove
+
+@Tutorials(name: "Groove") {
+    @Intro(title: "Animate a view in three quick steps") {
+        In this short tutorial, you'll integrate Groove using **Swift Package Manager**, create a `UIView`, and run your first animation in just three steps. Let's get started!
+        
+        @Image(source: groove_logo.gif, alt: "A colorful square with animation arrows showing scale, rotation and movement")
+    }
+    
+    @Chapter(name: "Basic Animations") {
+        @Image(source: Basic.png)
+        You'll learn how to scale, rotate, and move objects in just a few lines of code.
+        @TutorialReference(tutorial: "doc:BasicAnimations")
+    }
+    
+    ### WIP
+
+    @Chapter(name: "Sequencing & Parallelism") {
+<!--        @Image(source: Sequencing.png)        -->
+        We'll chain animations using `then()` and run multiple animations simultaneously with `group { … }`.
+<!--        @TutorialReference(tutorial: "doc:SequencingAndParallel")-->
+    }
+
+    @Chapter(name: "Loops & Repeats") {
+<!--        @Image(source: Loops.png)        -->
+        Let’s explore `loop()`, limited `repeat(count:)`, delays, and `autoreverse()`.
+<!--        @TutorialReference(tutorial: "doc:LoopsAndRepeats")-->
+    }
+
+    @Chapter(name: "Custom Timing & Easing") {
+<!--        @Image(source: Timing.png)-->
+        Custom cubic curves, animation interruption, and the “quick jump” effect.
+<!--        @TutorialReference(tutorial: "doc:CustomTiming")-->
+    }
+}
