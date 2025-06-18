@@ -3,7 +3,6 @@
 
 # Swift Package Manager
 .build/
-.swiftpm/xcode/
 .artifacts/
 
 # Xcode derived data
