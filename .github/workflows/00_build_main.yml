@@ -1,0 +1,80 @@
+name: 00_build_main
+
+on:
+  push:
+    branches:
+      - 'develop'
+      - 'main'
+      - 'feature/**'
+  pull_request:
+    types: [ opened, synchronize ]
+    branches:
+      - 'feature/**'
+      - 'develop'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 🔨 develop build
+    runs-on: [ self-hosted, macOS ]
+    timeout-minutes: 90
+    env:
+      LC_ALL: en_US.UTF-8
+      LANG: en_US.UTF-8
+      LANGUAGE: en_US.UTF-8
+    steps:
+      - name: 📥 checkout
+        uses: actions/checkout@v4
+
+      - name: 📋 build
+        run: source Scripts/build.sh
+
+  test:
+    name: 🧪 tests
+    needs: build
+    runs-on: [ self-hosted, macOS ]
+    timeout-minutes: 90
+    env:
+      LC_ALL: en_US.UTF-8
+      LANG: en_US.UTF-8
+      LANGUAGE: en_US.UTF-8
+    steps:
+      - name: 📥 checkout
+        uses: actions/checkout@v4
+
+      - name: 🛠 Setup Simulator
+        run: |
+          # Kill existing Simulator processes
+          killall "Simulator" 2>/dev/null || true
+          killall "com.apple.CoreSimulator.CoreSimulatorService" 2>/dev/null || true
+
+          # Get latest iOS runtime
+          RUNTIME_ID=$(xcrun simctl list runtimes | grep iOS | tail -1 | cut -d ' ' -f 7)
+          SIMULATOR_NAME="iPhone 13 mini"
+          
+          # Clean up any existing simulators
+          xcrun simctl shutdown all 2>/dev/null || true
+          xcrun simctl erase all 2>/dev/null || true
+          
+          # Create and boot simulator
+          SIMULATOR_UDID=$(xcrun simctl create "$SIMULATOR_NAME" "com.apple.CoreSimulator.SimDeviceType.iPhone-13-mini" "$RUNTIME_ID")
+          xcrun simctl boot "$SIMULATOR_UDID"
+          
+          # Wait for simulator to be ready
+          echo "Waiting for simulator to be ready..."
+          sleep 15
+
+          # Export simulator ID for tests
+          echo "SIMULATOR_UDID=$SIMULATOR_UDID" >> $GITHUB_ENV
+
+      - name: 📋 tests
+        run: source Scripts/tests.sh
+
+      - name: 🧹 Cleanup Simulator
+        if: always()
+        run: |
+          xcrun simctl shutdown all
+          xcrun simctl erase all
