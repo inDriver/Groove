@@ -6,7 +6,7 @@ xcodebuild docbuild \
     -destination 'generic/platform=iOS'
 
 $(xcrun --find docc) process-archive \
-            transform-for-static-hosting /tmp/docbuild/udf/Build/Products/Debug-iphoneos/Groove.doccarchive \
+            transform-for-static-hosting /tmp/docbuild/groove/Build/Products/Debug-iphoneos/Groove.doccarchive \
             --output-path docs \
             --hosting-base-path Groove
 
