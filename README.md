@@ -24,7 +24,7 @@
 ## 🚀 Quick start
 
 ```swift
-.package(url: "https://github.com/inDriver/Groove.git", from: "1.0")
+.package(url: "https://github.com/inDriver/Groove.git", from: "1.0.1")
 
 import Groove
 

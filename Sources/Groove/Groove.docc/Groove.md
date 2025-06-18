@@ -33,13 +33,15 @@ layer.groove {
 ## Effect Builders
 
 - ``Expression/fade(from:to:duration:curve:)``
-- ``Expression/scale(to:duration:curve:)``
-- ``Expression/rotate(by:duration:curve:)``
-- ``Expression/rotate(degrees:duration:curve:)``
-- ``Expression/moveX(by:duration:curve:)``
-- ``Expression/moveY(by:duration:curve:)``
-- ``Expression/color(to:duration:curve:)``
-- ``Expression/corner(to:duration:curve:)``
+- ``Expression/scale(from:to:duration:curve:)``
+- ``Expression/moveX(by:from:duration:curve:)``
+- ``Expression/moveX(from:to:duration:curve:)``
+- ``Expression/moveY(by:from:duration:curve:)``
+- ``Expression/moveY(from:to:duration:curve:)``
+- ``Expression/rotate(by:from:duration:curve:)``
+- ``Expression/rotate(degrees:from:duration:curve:)``
+- ``Expression/color(from:to:duration:curve:)``
+- ``Expression/corner(from:to:duration:curve:)``
 
 ## Chain Modifiers
 

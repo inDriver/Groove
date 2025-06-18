@@ -68,157 +68,366 @@ public final class Expression {
 
     // MARK: - Effect builders
 
-    /// Fades the layer’s `opacity`.
-    /// - Parameters:
-    ///   - from:   Optional start value (defaults to the *current* opacity).
-    ///   - to:     Target opacity.
-    ///   - duration: Animation duration, in seconds.
-    ///   - curve:  Timing function (default: ``TimingFunction/easeInOut``).
-    /// - Returns: Self, so calls can be chained.
-    @discardableResult
-    public func fade(from: Float? = nil, to: Float, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
-        guard let layer else { return self }
-
-        let keyPath = Property.opacity.rawValue
-        let start = from ?? current(for: keyPath, default: layer.opacity)
-        let animation = Term(
-            property: .opacity,
-            from: start,
-            to: to,
-            duration: duration,
-            curve: curve
-        )
-
-        add(animation)
-
-        return self
-    }
-
-    /// Moves the layer along the **X-axis**.
-    @discardableResult
-    public func moveX(by dx: CGFloat, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
-        guard let layer else { return self }
-
-        let keyPath = Property.positionX.rawValue
-        let start = current(for: keyPath, default: layer.position.x)
-
-        let animation = Term(
-            property: .positionX,
-            from: start,
-            to: start + dx,
-            duration: duration,
-            curve: curve
-        )
-
-        add(animation)
-
-        return self
-    }
-
-    /// Moves the layer along the **Y-axis**.
-    @discardableResult
-    public func moveY(by dy: CGFloat, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
-        guard let layer else { return self }
-
-        let keyPath = Property.positionY.rawValue
-        let start = current(for: keyPath, default: layer.position.y)
-        let animation = Term(
-            property: .positionY,
-            from: start,
-            to: start + dy,
-            duration: duration,
-            curve: curve
-        )
-
-        add(animation)
-
-        return self
-    }
-
-    /// Rotates the layer (Z-axis, radians).
-    @discardableResult
-    public func rotate(by radians: CGFloat, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
-        guard let layer else { return self }
-
-        let keyPath = Property.rotationZ.rawValue
-        let start = current(for: keyPath, default: layer.value(forKeyPath: keyPath) as? CGFloat ?? .zero)
-        let animation = Term(
-            property: .rotationZ,
-            from: start,
-            to: start + radians,
-            duration: duration,
-            curve: curve
-        )
-
-        add(animation)
-
-        return self
-    }
-
-    /// Rotates the layer by **degrees**.
+    /// Animates the layer’s **opacity**.
     ///
+    /// - Parameters:
+    ///   - from: Optional start value. When `nil`, uses the current opacity (alpha).
+    ///   - to: Target opacity in the range `0…1`.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve. See ``TimingFunction``.
+    /// - Returns: `self` so you can continue chaining.
+    ///
+    /// ### Example
     /// ```swift
     /// layer.groove {
-    ///     $0.rotate(degrees: 45, duration: 0.6)
+    ///     $0.fade(to: 0, duration: 0.25)      // quick fade-out
     /// }
     /// ```
     @discardableResult
-    public func rotate(degrees: CGFloat, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
-        rotate(by: degrees * .pi / 180, duration: duration, curve: curve)
+    public func fade(
+        from: Float? = nil,
+        to: Float,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
+        let keyPath = Property.opacity.rawValue
+        let start = from ?? current(for: keyPath, default: layer.presentation()?.opacity ?? layer.opacity)
+        let animation = Term(property: .opacity, from: start, to: to, duration: duration, curve: curve)
+        add(animation)
+        return self
     }
 
-    /// Scales the layer from its current scale to `factor`.
+    /// Translates the layer **horizontally** (X‑axis).
+    ///
+    /// - Parameters:
+    ///   - dx: Offset in points (positive → right, negative → left).
+    ///   - from: Optional explicit start *X* coordinate. If `nil` (default) uses current position.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.moveX(by: 40, duration: 0.3)
+    /// }
+    /// ```
     @discardableResult
-    public func scale(to factor: CGFloat, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
+    public func moveX(
+        by dx: CGFloat,
+        from: CGFloat? = nil,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
         guard let layer else { return self }
+        let keyPath = Property.positionX.rawValue
+        let start = from ?? current(for: keyPath, default: layer.presentation()?.position.x ?? layer.position.x)
+        let animation = Term(property: .positionX, from: start, to: start + dx, duration: duration, curve: curve)
+        add(animation)
+        return self
+    }
 
+    /// Moves the layer to an **absolute X‑coordinate**.
+    ///
+    /// - Parameters:
+    ///   - from: Optional explicit start *X* coordinate. If `nil`, uses current position.
+    ///   - x: Target *X* coordinate in points.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.moveX(from: .zero, to: 140, duration: 1)
+    /// }
+    /// ```
+    @discardableResult
+    public func moveX(
+        from: CGFloat? = nil,
+        to x: CGFloat,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
+        let keyPath = Property.positionX.rawValue
+        let start = from ?? current(for: keyPath, default: layer.presentation()?.position.x ?? layer.position.x)
+        let animation = Term(property: .positionX, from: start, to: x, duration: duration, curve: curve)
+        add(animation)
+        return self
+    }
+
+    /// Translates the layer **vertically** (Y‑axis).
+    ///
+    /// - Parameters:
+    ///   - dy: Offset in points (positive → down, negative → up).
+    ///   - from: Optional explicit start *Y* coordinate. If `nil` (default) uses current position.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.moveY(by: -20, duration: 0.4)   // lift up 20 pt
+    /// }
+    /// ```
+    @discardableResult
+    public func moveY(
+        by dy: CGFloat,
+        from: CGFloat? = nil,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
+        let keyPath = Property.positionY.rawValue
+        let start = from ?? current(for: keyPath, default: layer.presentation()?.position.y ?? layer.position.y)
+        let animation = Term(property: .positionY, from: start, to: start + dy, duration: duration, curve: curve)
+        add(animation)
+        return self
+    }
+
+    /// Moves the layer to an **absolute Y‑coordinate**.
+    ///
+    /// - Parameters:
+    ///   - from: Optional explicit start *Y* coordinate. If `nil`, uses current position.
+    ///   - y: Target *Y* coordinate in points.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.moveY(to: 140, duration: 1)
+    /// }
+    /// ```
+    @discardableResult
+    public func moveY(
+        from: CGFloat? = nil,
+        to y: CGFloat,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
+        let keyPath = Property.positionY.rawValue
+        let start = from ?? current(for: keyPath, default: layer.presentation()?.position.y ?? layer.position.y)
+        let animation = Term(property: .positionY, from: start, to: y, duration: duration, curve: curve)
+        add(animation)
+        return self
+    }
+
+    /// Rotates the layer around the **Z‑axis** (in *radians*).
+    ///
+    /// - Parameters:
+    ///   - radians: Positive values rotate **clockwise**; negative – counter‑clockwise.
+    ///   - from: Optional start value. When `nil`, uses the current rad., value.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.rotate(by: .pi, duration: 0.7)   // half‑turn
+    /// }
+    /// ```
+    @discardableResult
+    public func rotate(
+        by radians: CGFloat,
+        from: CGFloat? = nil,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
+        let keyPath = Property.rotationZ.rawValue
+        let start = from ?? current(for: keyPath, default: layer.value(forKeyPath: keyPath) as? CGFloat ?? .zero)
+        let animation = Term(property: .rotationZ, from: start, to: start + radians, duration: duration, curve: curve)
+        add(animation)
+        return self
+    }
+
+    /// Convenience wrapper that accepts **degrees** instead of radians.
+    ///
+    /// - Parameters:
+    ///   - degrees: Angle in degrees (clockwise).
+    ///   - from: Optional start value. When `nil`, uses the current degrees (clockwise).
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.rotate(degrees: 45, duration: 0.5)
+    /// }
+    /// ```
+    @discardableResult
+    public func rotate(
+        degrees: CGFloat,
+        from: CGFloat? = nil,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        rotate(
+            by: degrees * .pi / 180,
+            from: from.map { $0 * .pi / 180 },
+            duration: duration,
+            curve: curve
+        )
+    }
+
+    /// Uniformly **scales** the layer (zoom in/out).
+    ///
+    /// - Parameters:
+    ///   - from: Optional start value. When `nil`, uses the current scale value.
+    ///   - factor: Target scale where `1` is the current size; `0.5` is half‑size; `2` is double.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.scale(to: 1.2, duration: 0.25)   // gentle pop
+    /// }
+    /// ```
+    @discardableResult
+    public func scale(
+        from: CGFloat? = nil,
+        to factor: CGFloat,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
         let keyPath = Property.scale.rawValue
-        let start = current(for: keyPath, default: layer.value(forKeyPath: keyPath) as? CGFloat ?? 1)
-        let animation = Term(
-            property: .scale,
-            from: start,
-            to: factor,
-            duration: duration,
-            curve: curve
-        )
-
+        let start = from ?? current(for: keyPath, default: layer.value(forKeyPath: keyPath) as? CGFloat ?? 1)
+        let animation = Term(property: .scale, from: start, to: factor, duration: duration, curve: curve)
         add(animation)
-
         return self
     }
 
-    /// Animates `backgroundColor`.
+    /// Animates the layer’s **width** (`bounds.size.width`).
+    ///
+    /// - Parameters:
+    ///   - from: Optional start value. When `nil`, uses the current width.
+    ///   - value: Target width in points.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.width(to: 240, duration: 0.4)
+    ///       .height(to: 120, duration: 0.4)   // animate both dimensions in parallel
+    /// }
+    /// ```
     @discardableResult
-    public func color(to color: CGColor, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
+    public func width(
+        from: CGFloat? = nil,
+        to value: CGFloat,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
         guard let layer else { return self }
+        let keyPath = Property.width.rawValue
+        let start = from ?? current(for: keyPath, default: layer.bounds.size.width)
+        let animation = Term(property: .width, from: start, to: value, duration: duration, curve: curve)
+        add(animation)
+        return self
+    }
 
+    /// Animates the layer’s **height** (`bounds.size.height`).
+    ///
+    /// - Parameters:
+    ///   - from:     Optional start value. When `nil`, uses the current height.
+    ///   - value:    Target height in points.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve:    Easing curve.
+    /// - Returns:    `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.height(to: 60, duration: 0.3)
+    /// }
+    /// ```
+    @discardableResult
+    public func height(
+        from: CGFloat? = nil,
+        to value: CGFloat,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
+        let keyPath = Property.height.rawValue
+        let start = from ?? current(for: keyPath, default: layer.bounds.size.height)
+        let animation = Term(property: .height, from: start, to: value, duration: duration, curve: curve)
+        add(animation)
+        return self
+    }
+
+    /// Tweens the layer’s **backgroundColor**.
+    ///
+    /// - Parameters:
+    ///   - from: Optional start value. When `nil`, uses the current color.
+    ///   - color: Target `CGColor`.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.color(to: UIColor.systemRed.cgColor, duration: 0.45)
+    /// }
+    /// ```
+    @discardableResult
+    public func color(
+        from: CGColor? = nil,
+        to color: CGColor,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
+        guard let layer else { return self }
         let keyPath = Property.color.rawValue
-        let start = current(for: keyPath, default: layer.presentation()?.backgroundColor ?? layer.backgroundColor)
-        let animation = Term(
-            property: .color,
-            from: start as Any,
-            to: color,
-            duration: duration,
-            curve: curve
-        )
-
+        let start = from ?? current(for: keyPath, default: layer.presentation()?.backgroundColor ?? layer.backgroundColor)
+        let animation = Term(property: .color, from: start as Any, to: color, duration: duration, curve: curve)
         add(animation)
-
         return self
     }
 
-    /// Animates `cornerRadius`.
+    /// Morphs the layer’s **corner radius**.
+    ///
+    /// - Parameters:
+    ///   - from: Optional start value. When `nil`, uses the current corner radius.
+    ///   - radius: Target corner radius in points.
+    ///   - duration: Animation duration, in seconds.
+    ///   - curve: Easing curve.
+    /// - Returns: `self` for chaining.
+    ///
+    /// ### Example
+    /// ```swift
+    /// layer.groove {
+    ///     $0.corner(to: 16, duration: 0.3)
+    /// }
+    /// ```
     @discardableResult
-    public func corner(to radius: CGFloat, duration: TimeInterval, curve: TimingFunction = .easeInOut) -> Self {
+    public func corner(
+        from: CGFloat? = nil,
+        to radius: CGFloat,
+        duration: TimeInterval,
+        curve: TimingFunction = .easeInOut
+    ) -> Self {
         guard let layer else { return self }
-
         let keyPath = Property.cornerRadius.rawValue
-        let start = current(for: keyPath, default: layer.presentation()?.cornerRadius ?? layer.cornerRadius)
+        let start = from ?? current(for: keyPath, default: layer.presentation()?.cornerRadius ?? layer.cornerRadius)
         let animation = Term(property: .cornerRadius, from: start, to: radius, duration: duration, curve: curve)
         add(animation)
         return self
     }
-
 
     // MARK: - Chain modifiers
 

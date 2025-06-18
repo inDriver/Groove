@@ -112,8 +112,7 @@ public final class Sequencer: NSObject, CAAnimationDelegate {
     @discardableResult
     public func stopAndSnap() -> [Property] {
         guard let layer else { return [] }
-
-        pause() // freeze presentation layer
+        pause()
 
         defer {
             layer.removeAllAnimations()
