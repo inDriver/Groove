@@ -39,6 +39,6 @@ box.layer.groove {
 
 ## 📚 Documentation
 
-* Full **DocC** tutorials in Sources/Documentation/.
+* Full **DocC** tutorials in Sources/Documentation/ or [pages](https://indriver.github.io/Groove/documentation/groove/).
 * Build with Product ▸ Build Documentation in Xcode 15+.
 * API Reference generated automatically.
