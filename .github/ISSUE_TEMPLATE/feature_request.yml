@@ -1,0 +1,24 @@
+name: 💡 Feature request
+description: Suggest an effect or capability.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to animate?
+      description: Describe the motion you want, not the API you think you need.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: How you'd like it to read
+      render: swift
+      placeholder: |
+        view.layer.groove {
+            $0.shadow(opacity: 0.4, duration: 0.3)
+        }.start()
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you're doing today instead

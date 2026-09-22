@@ -1,0 +1,36 @@
+name: 🐛 Bug report
+description: Something in Groove doesn't animate the way you expect.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: chain
+    attributes:
+      label: The chain
+      description: The smallest `groove { }` chain that reproduces the problem.
+      render: swift
+      placeholder: |
+        view.layer.groove {
+            $0.scale(to: 1.2, duration: 0.3).loop(with: 3)
+        }.start()
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected vs. what happened
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Groove version
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Xcode / iOS version
+      placeholder: "Xcode 16.2, iOS 18.2 simulator"
+    validations:
+      required: true
