@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/inDriver/Groove/main/Sources/Groove/Groove.docc/Resources/Media/groove_logo.gif" width="320" alt="Groove, a fluent Core Animation DSL for Swift">
+  <img src="Sources/Groove/Groove.docc/Resources/Media/groove_hero.gif" width="100%" alt="A rounded square scaling, rotating and lifting as the Groove chain that drives it highlights each call in turn">
 </p>
 
 <h1 align="center">Groove</h1>
@@ -97,7 +97,7 @@ and stopped at runtime.
 
 | Sequential | Parallel | Auto-reverse loop |
 |:---:|:---:|:---:|
-| <img src="https://raw.githubusercontent.com/inDriver/Groove/main/Sources/Groove/Groove.docc/Resources/Media/01-basic-02-04.gif" width="200"> | <img src="https://raw.githubusercontent.com/inDriver/Groove/main/Sources/Groove/Groove.docc/Resources/Media/01-effects-03-01.gif" width="200"> | <img src="https://raw.githubusercontent.com/inDriver/Groove/main/Sources/Groove/Groove.docc/Resources/Media/01-effects-03-03.gif" width="200"> |
+| <img src="Sources/Groove/Groove.docc/Resources/Media/01-basic-02-04.gif" width="200"> | <img src="Sources/Groove/Groove.docc/Resources/Media/01-effects-03-01.gif" width="200"> | <img src="Sources/Groove/Groove.docc/Resources/Media/01-effects-03-03.gif" width="200"> |
 | `.then()` chains steps<br>back to back | calls without `.then()`<br>run together | `.autoreverse().loop()` |
 
 ## Install
