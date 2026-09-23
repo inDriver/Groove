@@ -10,7 +10,7 @@
         @ContentAndMedia {
             Create a new iOS project and add Groove through Swift Package Manager.
             
-            @Image(source: project-setup.png, alt: "Xcode project navigator showing Groove framework")
+            @Image(source: project-setup.png, alt: "Illustration of Xcode's Add Package dialog with the Groove GitHub URL")
         }
         
         @Steps {
