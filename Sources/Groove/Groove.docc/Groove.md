@@ -11,7 +11,7 @@ layer.groove {
       .then()
       .moveY(by: -30, duration: 0.5)
       .autoreverse()
-      .repeatForever()
+      .loop()
 }.start()
 ```
 
@@ -34,6 +34,8 @@ layer.groove {
 
 - ``Expression/fade(from:to:duration:curve:)``
 - ``Expression/scale(from:to:duration:curve:)``
+- ``Expression/width(from:to:duration:curve:)``
+- ``Expression/height(from:to:duration:curve:)``
 - ``Expression/moveX(by:from:duration:curve:)``
 - ``Expression/moveX(from:to:duration:curve:)``
 - ``Expression/moveY(by:from:duration:curve:)``
