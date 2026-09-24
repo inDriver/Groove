@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Swift-5.8%2B-orange.svg" alt="Swift 5.8+">
   <img src="https://img.shields.io/badge/platform-iOS%2015%2B-lightgrey.svg" alt="iOS 15+">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen.svg" alt="SPM compatible">
-  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license">
+  <img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="Apache 2.0 license">
 </p>
 
 ---
@@ -237,6 +237,8 @@ propose changes.
 
 ## License
 
-Groove is released under the MIT License. See [LICENSE](LICENSE).
+Groove is released under the Apache License 2.0. See [LICENSE](LICENSE).
+
+Copyright 2026 SUOL INNOVATIONS LTD.
 
 <p align="center"><sub>Built and maintained by the iOS team at <a href="https://indrive.com">inDrive</a>.</sub></p>
