@@ -84,7 +84,7 @@ box.layer.groove {
 
 <br>
 
-28 lines become 8. No `beginTime` arithmetic,
+29 lines become 9. No `beginTime` arithmetic,
 no `CATransaction`, no string key paths.
 The chain can still be paused, resumed
 and stopped at runtime.
